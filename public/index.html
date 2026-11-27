@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J.A.R.V.I.S</title>
+<meta name="theme-color" content="#07111f">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="fond" aria-hidden="true"></div>
+<header><h1>J.A.R.V.I.S</h1><span id="etat">Mode local</span></header>
+<p class="alerte"><strong>Démonstration : données fictives uniquement.</strong> En mode vocal, votre voix est envoyée à l'offre gratuite de Google, qui peut l'utiliser et la faire relire par des personnes. Les recherches sont envoyées à Tavily. Ne dites ni n’écrivez aucun nom réel, numéro ou information confidentielle.</p>
+<div class="heros"><canvas id="noyau" role="img" aria-label="Noyau animé de J.A.R.V.I.S"></canvas><p id="legende" aria-live="polite">En veille</p></div>
+<nav class="modules" aria-label="Exemples de commandes">
+  <button type="button" data-exemple="recherche tendances cybersécurité"><img src="/img/web.svg" alt=""><span>Recherche web</span></button>
+  <button type="button" data-exemple="réseaux intelligence artificielle en Afrique"><img src="/img/reseaux.svg" alt=""><span>Veille réseaux</span></button>
+  <button type="button" data-exemple="sms à Karim : Bonjour"><img src="/img/messages.svg" alt=""><span>Messages</span></button>
+  <button type="button" data-exemple="tâche : préparer la démo"><img src="/img/taches.svg" alt=""><span>Tâches</span></button>
+</nav>
+<main>
+<section class="principal">
+  <label class="accord"><input type="checkbox" id="accord"> Je n'utiliserai que des données fictives.</label>
+  <input type="password" id="code" placeholder="Code d'accès" autocomplete="current-password" aria-label="Code d'accès">
+  <button id="micro" type="button">Parler à J.A.R.V.I.S</button>
+  <div id="confirmation" role="alertdialog" aria-labelledby="c-titre" hidden>
+    <h2 id="c-titre">À confirmer — <span id="c-canal"></span></h2>
+    <p id="c-dest"></p><p id="c-objet"></p><p id="c-message"></p>
+    <div class="boutons">
+      <button id="c-annuler" type="button">Annuler</button>
+      <a id="c-ouvrir" rel="noopener noreferrer">Confirmer et ouvrir</a>
+    </div>
+  </div>
+  <div id="chat" aria-live="polite"></div>
+  <form id="form">
+    <input id="saisie" placeholder="Mode local : sms à Karim : Bonjour" aria-label="Commande écrite" autocomplete="off">
+    <button>OK</button>
+  </form>
+  <div id="veille" hidden><h2 id="veille-titre">Veille</h2><ul id="resultats"></ul></div>
+</section>
+<aside>
+  <div class="stats"><div><b id="nb-taches">0</b>tâches</div><div><b id="nb-actions">0</b>au journal</div></div>
+  <h2>Tâches</h2><ul id="taches"></ul>
+  <h2>Contacts fictifs</h2><ul id="contacts"></ul>
+  <h2>Journal des actions</h2><ul id="journal"></ul>
+</aside>
+</main>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
