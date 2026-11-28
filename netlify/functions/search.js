@@ -35,3 +35,8 @@ export default async (requete) => {
     return json({ erreur: 'Recherche indisponible. Réessayez.' }, 502);
   }
 };
+
+export const config = {
+  path: '/api/recherche',
+  rateLimit: { windowLimit: 20, windowSize: 60, aggregateBy: ['ip', 'domain'] },
+};

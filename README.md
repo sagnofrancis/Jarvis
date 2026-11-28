@@ -1,77 +1,62 @@
-# J.A.R.V.I.S — V1.1 (démonstration)
+# SASUKE — V2
 
-> **Données fictives uniquement.** L'offre gratuite de Gemini peut utiliser votre voix et les échanges pour améliorer les produits Google, avec relecture humaine possible. Ne dites aucun nom réel ni information confidentielle.
+Assistant personnel, par la voix (voix d'homme) ou par écrit. Une barre de saisie et un micro : SASUKE comprend seul s'il s'agit d'un ordre, d'une tâche, d'une recherche ou d'une question.
 
-## Ce que fait la V1
-- Conversation vocale en français (Gemini 3.8 Live) et tableau de bord installable.
-- Contacts fictifs ; préparation d'un appel, SMS, WhatsApp ou e-mail.
-- Rien ne s'ouvre sans toucher **Confirmer et ouvrir** (expire après 2 minutes). Un « oui » vocal ne suffit pas.
-- Ensuite, vous lancez vous-même l'appel ou l'envoi dans l'application ouverte.
-- Tâches et journal enregistrés dans ce navigateur seulement, sans synchronisation.
-- **Mode local** sans compte ni IA : `appelle Karim`, `sms à Karim : Bonjour`, `whatsapp à Karim : Bonjour`, `email à Karim : Bonjour`, `tâche : préparer la démo`.
+## Deux modes
+| | Démonstration (par défaut) | Données réelles |
+|---|---|---|
+| Contacts | Fictifs | Google Contacts |
+| Gmail | Non connecté | Lire, résumer, répondre, envoyer |
+| Gemini | Offre gratuite : **données fictives uniquement** | **Projet avec facturation active** |
 
-Pas encore inclus : Supabase, Gmail, Agenda, Notion, GitHub, vrais contacts.
+Les conditions de Google interdisent d'envoyer des informations sensibles, confidentielles ou personnelles à l'offre gratuite de Gemini, qui peut les réutiliser et les faire relire. C'est pourquoi le mode réel exige la facturation.
 
-## Nouveautés de la V1.1
-- Noyau animé qui réagit au son réel, illustrations originales et résultats en cartes. Les animations s'arrêtent si l'appareil demande de les réduire.
-- Recherche par la voix ou par écrit : `recherche …`, `actu …`, `réseaux …`. En écrit, le code d'accès et la clé Tavily suffisent.
-- `réseaux` cherche les **pages publiques indexées** par Tavily sur LinkedIn, X, Facebook, Instagram, TikTok, YouTube et Reddit. Ce n'est ni exhaustif, ni en temps réel, ni un accès à vos comptes ou à du contenu privé.
-- La recherche vise les sujets, entreprises et l'actualité. Pas de reconnaissance faciale ni de pistage de personnes. Le refus de profiler un particulier repose sur une consigne donnée à l'IA ; en mode écrit, aucun filtre ne l'impose : c'est la règle d'usage.
-- Tavily reçoit les requêtes, et leurs résultats sont transmis à Gemini en mode vocal. N'y mettez rien de personnel ou confidentiel.
-- La recherche Google intégrée à Gemini n'est pas utilisée : ses conditions la réservent via l'API au service payant.
+## Ce que SASUKE sait faire
+- « Préviens Karim que j'arrive », « Appelle… », « Écris un e-mail à… »
+- « Ai-je des e-mails importants non lus ? », « Réponds-lui que c'est noté »
+- « Quelles sont les nouvelles en cybersécurité ? », « Que dit-on sur les réseaux de… ? »
+- « Note que je dois envoyer le devis », « Mes tâches ? », « La première est faite »
 
-## Installation
-### 1. Clé Gemini (gratuite)
-Sur https://aistudio.google.com/apikey, créez une clé dans un projet **sans facturation**. Ne la mettez jamais dans le code, GitHub ou une conversation.
+Il ne programme pas de rappels. Les appels, SMS et WhatsApp s'ouvrent dans l'application du téléphone, où vous lancez vous-même l'appel ou l'envoi. Les e-mails partent par Gmail après votre confirmation. Les tâches restent sur l'appareil.
 
-### 1 bis. Clé Tavily
-Sur https://app.tavily.com, créez une clé. La documentation indique 1 000 crédits gratuits par mois, sans carte bancaire ; une recherche simple coûte 1 crédit. Consultez leurs conditions avant usage. Pour la V1.1, ajoutez la variable `TAVILY_API_KEY` dans Netlify.
+## Règles de sécurité appliquées par le code
+- Aucun envoi, appel ni ouverture sans toucher le bouton à l'écran (2 minutes maximum). Un « oui » vocal ne suffit pas.
+- Une confirmation affichée n'est jamais remplacée ; le bouton ne s'active qu'après un court délai, et après lecture complète d'un long texte.
+- L'adresse réelle du destinataire est affichée en premier ; les caractères invisibles sont retirés.
+- SASUKE n'écrit par e-mail qu'à un contact Google ou en réponse à un e-mail reçu, jamais à une adresse inventée.
+- Après lecture d'e-mails ou de contacts réels, toute recherche web doit être autorisée à l'écran.
+- Le jeton Google reste en mémoire dans le navigateur (environ une heure) : il faut reconnecter Google après ce délai ou après rechargement.
+- Pas de reconnaissance faciale, de pistage ni de profilage de personnes (consigne donnée à l'IA).
 
-### 2. GitHub
-Le code est dans ce dépôt. Aucune clé ne doit y être ajoutée.
-
-### 3. Netlify
-1. Reliez ce dépôt à votre projet Netlify (nouveau projet par import, ou liaison d'un projet existant dans ses réglages de déploiement continu), sur la branche `main`. Les réglages de construction sont lus dans `netlify.toml`. Le glisser-déposer du seul dossier `public` ne suffit pas.
-2. Vérifiez les variables d'environnement du projet :
-   - `GEMINI_API_KEY` : votre clé Gemini ;
-   - `TAVILY_API_KEY` : votre clé Tavily ;
-   - `JARVIS_ACCESS_CODE` : un code aléatoire d'au moins 20 caractères.
-3. Lancez un déploiement.
-
-### 4. Installer sur les appareils
-- Android (Chrome) : menu, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».
-- iPhone (Safari) : Partager, puis « Sur l'écran d'accueil ».
-- Ordinateur (Chrome ou Edge) : icône d'installation dans la barre d'adresse.
-
-## Recette (à faire sur chaque appareil)
-1. Mode local : `sms à Karim : Bonjour`. La carte apparaît ; testez **Annuler**.
-2. Cochez l'engagement, saisissez le code, touchez **Parler** et autorisez le micro.
-3. Dites : « Prépare un WhatsApp à Karim Test : la démo est prête. »
-4. Dites « oui » : rien ne doit s'ouvrir.
-5. Dites : « Appelle Awa. » Il doit demander laquelle.
-6. Vérifiez que le bouton ouvre la bonne application. Les numéros sont fictifs : **ne lancez pas l'envoi ni l'appel**.
-
-7. Écrivez `recherche tendances cybersécurité`, puis `réseaux intelligence artificielle en Afrique` ; ouvrez une source.
-8. Par la voix : « Cherche l'actualité sur la cybersécurité et résume-la. » Comparez le résumé aux sources.
-
-## Dépannage
-| Message ou symptôme | À vérifier |
+## Variables Netlify
+| Variable | Rôle |
 |---|---|
-| Serveur non configuré | Les trois variables, la longueur du code, puis redéployer |
-| Code d'accès incorrect | Le code saisi |
-| Impossible de créer le jeton | La clé et les journaux de la fonction `token` dans Netlify |
-| La session se ferme | Quota gratuit, disponibilité du modèle, connexion ; relever le message affiché |
-| Pas de micro | Autorisation du navigateur et adresse en HTTPS. Sur iPhone, essayer aussi dans Safari |
+| `GEMINI_API_KEY` | Clé Gemini |
+| `TAVILY_API_KEY` | Clé de recherche |
+| `JARVIS_ACCESS_CODE` | Code d'accès, au moins 20 caractères (nom conservé de la V1) |
+| `GOOGLE_CLIENT_ID` | Mode réel : identifiant client OAuth « Application Web » |
+| `GOOGLE_PROPRIETAIRE` | Mode réel : votre adresse Gmail ou Google Workspace |
+| `GEMINI_FACTURATION_ACTIVE` | Mode réel : `oui`, **seulement** si la facturation du projet Gemini est active |
 
-## Limites et sécurité
-- La clé reste sur le serveur ; le navigateur reçoit un jeton à usage unique (fonction en préversion chez Google), valable 10 minutes. La session vocale est donc courte et sans reprise automatique : touchez à nouveau **Parler**.
-- Accès protégé par un code partagé, **sans comptes utilisateurs ni limitation des tentatives**. Choisissez un code long, ne le partagez pas. Une vraie connexion (Supabase) est à ajouter avant toute donnée réelle.
-- Le micro se coupe quand l'application passe en arrière-plan. Pas de mot de réveil.
-- L'ouverture des liens dépend des applications installées sur l'appareil.
-- Avant les données réelles : offre adaptée (par exemple payante), authentification et revue de sécurité.
+Le mode réel ne s'active que si les trois dernières sont renseignées. Le code ne peut pas vérifier la facturation : c'est votre déclaration. Redéployez après chaque changement.
+
+## Activer vos contacts Google et Gmail
+**Avant :** remplacez tout code ou clé qui a été collé dans une conversation.
+
+1. **Facturation Gemini.** Dans [Google AI Studio](https://aistudio.google.com/apikey), activez la facturation du projet qui possède votre clé. Ce service est payant à l'usage. Créez une alerte de budget (une alerte prévient, elle ne bloque pas les dépenses).
+2. **API.** Dans la [console Google Cloud](https://console.cloud.google.com/), activez **Gmail API** et **People API**.
+3. **Écran de consentement** (Google Auth Platform) : public « External », état « Testing », ajoutez votre adresse comme utilisateur test.
+4. **Identifiant.** Clients → Create client → Web application. Dans « Authorized JavaScript origins » : l'adresse de votre site, par exemple `https://votre-site.netlify.app`, sans barre finale.
+5. Ajoutez les trois variables du mode réel dans Netlify, puis redéployez.
+6. Dans SASUKE : roue ⚙ → acceptez → **Connecter Google**. Google affiche un avertissement « application non validée » : c'est attendu pour votre application personnelle. Vérifiez que son nom est bien le vôtre avant de continuer. Les trois autorisations demandées sont : lire les contacts, lire Gmail, envoyer avec Gmail.
+
+## Limites
+- Protection du serveur par un code partagé, avec une limite de 20 demandes par minute et par adresse IP. Ce n'est pas un compte utilisateur. Quiconque obtient le code peut consommer vos quotas, donc de l'argent si la facturation est active. Vos données Google restent protégées par votre connexion Google.
+- La session avec l'IA dure au plus 10 minutes ; au message suivant, une nouvelle session démarre sans la mémoire de la précédente.
+- La recherche « réseaux » porte sur les pages publiques indexées par Tavily, pas sur vos comptes.
+- L'IA peut se tromper : relisez toujours la carte de confirmation, surtout le destinataire.
 
 ## Développement
     npm install
     npm test
     npm run build
-Pour tester la fonction en local : `npx netlify-cli dev`.

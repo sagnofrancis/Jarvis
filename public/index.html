@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>J.A.R.V.I.S</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>SASUKE</title>
 <meta name="theme-color" content="#07111f">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -11,42 +11,50 @@
 </head>
 <body>
 <div class="fond" aria-hidden="true"></div>
-<header><h1>J.A.R.V.I.S</h1><span id="etat">Mode local</span></header>
-<p class="alerte"><strong>Démonstration : données fictives uniquement.</strong> En mode vocal, votre voix est envoyée à l'offre gratuite de Google, qui peut l'utiliser et la faire relire par des personnes. Les recherches sont envoyées à Tavily. Ne dites ni n’écrivez aucun nom réel, numéro ou information confidentielle.</p>
-<div class="heros"><canvas id="noyau" role="img" aria-label="Noyau animé de J.A.R.V.I.S"></canvas><p id="legende" aria-live="polite">En veille</p></div>
-<nav class="modules" aria-label="Exemples de commandes">
-  <button type="button" data-exemple="recherche tendances cybersécurité"><img src="/img/web.svg" alt=""><span>Recherche web</span></button>
-  <button type="button" data-exemple="réseaux intelligence artificielle en Afrique"><img src="/img/reseaux.svg" alt=""><span>Veille réseaux</span></button>
-  <button type="button" data-exemple="sms à Karim : Bonjour"><img src="/img/messages.svg" alt=""><span>Messages</span></button>
-  <button type="button" data-exemple="tâche : préparer la démo"><img src="/img/taches.svg" alt=""><span>Tâches</span></button>
-</nav>
-<main>
-<section class="principal">
-  <label class="accord"><input type="checkbox" id="accord"> Je n'utiliserai que des données fictives.</label>
-  <input type="password" id="code" placeholder="Code d'accès" autocomplete="current-password" aria-label="Code d'accès">
-  <button id="micro" type="button">Parler à J.A.R.V.I.S</button>
+<header>
+  <h1>SASUKE</h1>
+  <button id="roue" type="button" aria-label="Réglages">⚙</button>
+</header>
+<p id="banniere" hidden>Démonstration : données fictives uniquement.</p>
+<div class="heros"><canvas id="noyau" role="img" aria-label="Noyau animé de SASUKE"></canvas><p id="legende" aria-live="polite">En veille</p></div>
+<main id="chat" aria-live="polite"></main>
+<footer>
   <div id="confirmation" role="alertdialog" aria-labelledby="c-titre" hidden>
-    <h2 id="c-titre">À confirmer — <span id="c-canal"></span></h2>
-    <p id="c-dest"></p><p id="c-objet"></p><p id="c-message"></p>
+    <h2 id="c-titre"></h2>
+    <p id="c-adresse" dir="ltr"></p>
+    <p id="c-alerte"></p>
+    <div class="detail" id="c-detail" tabindex="0"><p id="c-nom" dir="auto"></p><p id="c-objet" dir="auto"></p><p id="c-message" dir="auto"></p></div>
+    <p id="c-suite" hidden></p>
     <div class="boutons">
       <button id="c-annuler" type="button">Annuler</button>
-      <a id="c-ouvrir" rel="noopener noreferrer">Confirmer et ouvrir</a>
+      <button id="c-valider" type="button" hidden>Confirmer</button>
+      <a id="c-ouvrir" rel="noopener noreferrer" hidden>Confirmer et ouvrir</a>
     </div>
   </div>
-  <div id="chat" aria-live="polite"></div>
   <form id="form">
-    <input id="saisie" placeholder="Mode local : sms à Karim : Bonjour" aria-label="Commande écrite" autocomplete="off">
-    <button>OK</button>
+    <input id="saisie" placeholder="Écrivez à SASUKE" aria-label="Message à SASUKE" autocomplete="off" enterkeyhint="send" maxlength="2000">
+    <button id="action" type="button" aria-label="Parler à SASUKE">
+      <svg class="i-micro" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      <svg class="i-envoi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg>
+    </button>
   </form>
-  <div id="veille" hidden><h2 id="veille-titre">Veille</h2><ul id="resultats"></ul></div>
-</section>
-<aside>
-  <div class="stats"><div><b id="nb-taches">0</b>tâches</div><div><b id="nb-actions">0</b>au journal</div></div>
-  <h2>Tâches</h2><ul id="taches"></ul>
-  <h2>Contacts fictifs</h2><ul id="contacts"></ul>
-  <h2>Journal des actions</h2><ul id="journal"></ul>
-</aside>
-</main>
+</footer>
+<dialog id="reglages" aria-labelledby="r-titre">
+  <form id="r-form">
+    <h2 id="r-titre">Déverrouiller SASUKE</h2>
+    <input type="password" id="r-code" placeholder="Code d'accès" aria-label="Code d'accès" autocomplete="current-password">
+    <label><input type="checkbox" id="r-memoriser" checked> Mémoriser le code sur cet appareil (appareil personnel verrouillé)</label>
+    <label id="r-accord-bloc" hidden><input type="checkbox" id="r-accord"> <span id="r-accord-texte"></span></label>
+    <p id="r-message" role="alert"></p>
+    <button class="principal">Continuer</button>
+    <button type="button" id="r-google" hidden>Connecter Google</button>
+    <details><summary>Dernières actions</summary><ul id="r-journal"></ul></details>
+    <div class="boutons">
+      <button type="button" id="r-fermer">Fermer</button>
+      <button type="button" id="r-oublier">Tout effacer de cet appareil</button>
+    </div>
+  </form>
+</dialog>
 <script type="module" src="/app.js"></script>
 </body>
 </html>

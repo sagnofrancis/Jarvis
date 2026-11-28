@@ -1,59 +1,72 @@
 :root{color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;padding:16px;background:#07111f;color:#e6f1ff;font:16px/1.45 system-ui,sans-serif}
-header{display:flex;justify-content:space-between;align-items:center}
-h1{margin:0;color:#52d6ff;letter-spacing:.12em;font-size:1.4rem}
-h2{font-size:1rem;color:#52d6ff}
-.alerte{border:1px solid #e8b34a;border-radius:10px;padding:10px;font-size:.9rem}
-main{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:800px){main{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
-section,aside{background:#0e1d33;border-radius:14px;padding:14px}
-.principal{display:flex;flex-direction:column;gap:10px}
-input:not([type=checkbox]),button,#c-ouvrir{font:inherit;border-radius:10px;padding:12px;border:1px solid #2b4568;background:#07111f;color:inherit}
-button{cursor:pointer;background:#16345a}
-button:disabled{opacity:.5}
-#micro{background:#52d6ff;color:#04111f;font-weight:700;padding:18px}
-#confirmation{border:2px solid #e8b34a;border-radius:12px;padding:12px;overflow-wrap:anywhere}
-#c-message{white-space:pre-wrap}
-.boutons{display:flex;gap:10px;flex-wrap:wrap}
-#c-ouvrir{background:#4ade80;color:#04210f;font-weight:700;text-decoration:none}
-#chat{min-height:160px;max-height:340px;overflow:auto;overflow-wrap:anywhere}
-#chat p{margin:6px 0;padding:8px 10px;border-radius:10px;background:#16345a}
-#chat .vous{margin-left:15%;background:#1f4b6e}
-#chat .systeme{background:none;color:#9fb6d3;font-size:.9rem}
-#form{display:flex;gap:8px}
-#saisie{flex:1;min-width:0}
-.stats{display:flex;gap:10px}
-.stats div{flex:1;background:#07111f;border-radius:10px;padding:10px;text-align:center}
-.stats b{display:block;font-size:1.6rem}
-ul{padding-left:18px;overflow-wrap:anywhere}
-
-/* V1.1 */
-body{max-width:1200px;margin:0 auto;background:radial-gradient(circle at 50% 12%,#10305a 0,#07111f 55%) fixed #07111f}
-html{background:#07111f}
-.fond{position:fixed;inset:-60px;z-index:-1;pointer-events:none;opacity:.16;
+html{background:#07111f;height:100%}
+body{margin:0 auto;max-width:760px;height:100dvh;display:flex;flex-direction:column;
+ padding:max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom));
+ background:radial-gradient(circle at 50% 22%,#10305a 0,#07111f 55%) fixed #07111f;color:#e6f1ff;font:16px/1.5 system-ui,sans-serif}
+.fond{position:fixed;inset:-60px;z-index:-1;pointer-events:none;opacity:.1;
  background-image:linear-gradient(#52d6ff 1px,transparent 1px),linear-gradient(90deg,#52d6ff 1px,transparent 1px);
  background-size:48px 48px;animation:grille 9s linear infinite}
 @keyframes grille{to{transform:translate(48px,48px)}}
-h1{text-shadow:0 0 18px #52d6ff99}
-#etat{border:1px solid #2b4568;border-radius:99px;padding:4px 12px;font-size:.85rem}
-.heros{text-align:center;margin-bottom:14px}
-#noyau{display:block;width:100%;height:clamp(230px,38vh,340px)}
-#legende{margin:0;letter-spacing:.25em;text-transform:uppercase;font-size:.8rem;color:#8fe4ff}
-.modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
-@media(min-width:800px){.modules{grid-template-columns:repeat(4,1fr)}}
-.modules button{display:flex;flex-direction:column;align-items:center;gap:6px;background:#0e1d33cc;transition:transform .2s,box-shadow .2s;animation:entree .6s both}
-.modules button:nth-child(2){animation-delay:.1s}.modules button:nth-child(3){animation-delay:.2s}.modules button:nth-child(4){animation-delay:.3s}
-.modules button:hover,.modules button:focus-visible{transform:translateY(-4px);box-shadow:0 8px 24px #52d6ff44;border-color:#52d6ff}
-.modules img{width:100%;max-width:150px;height:auto}
-@keyframes entree{from{opacity:0;translate:0 14px}}
-section,aside{background:#0e1d33d9;border:1px solid #52d6ff2e;box-shadow:0 0 30px #00000055}
-#chat p,#resultats li,#confirmation{animation:entree .35s both}
-#micro{box-shadow:0 0 22px #52d6ff66}
-#resultats{list-style:none;padding:0;display:grid;gap:8px}
-#resultats li{background:#07111f;border-left:3px solid #52d6ff;border-radius:8px;padding:10px}
-#resultats a{color:#8fe4ff;font-weight:600;display:block}
-#resultats small{color:#9fb6d3}
-#resultats p{margin:6px 0 0;font-size:.9rem}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{margin:0;color:#8fe4ff;letter-spacing:.38em;font-weight:300;font-size:1.35rem;text-shadow:0 0 18px #52d6ff99}
+#roue{background:none;border:0;color:#7f9cc0;font-size:1.3rem;padding:6px 8px;cursor:pointer}
+#banniere{margin:6px 0 0;text-align:center;color:#e8b34a;font-size:.78rem}
+/* Le noyau occupe l'écran au repos, puis laisse la place à la conversation. */
+.heros{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;min-height:0;text-align:center}
+#noyau{display:block;width:100%;height:min(46dvh,400px)}
+#legende{margin:0;letter-spacing:.25em;text-transform:uppercase;font-size:.72rem;color:#8fe4ff}
+#chat{flex:0 1 auto;min-height:0;overflow-y:auto;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:8px}
+.en-conversation .heros{flex:0 0 auto}
+.en-conversation #noyau{height:clamp(110px,22dvh,200px)}
+.en-conversation #chat{flex:1 1 0;padding:10px 0}
+#chat>*{flex:none;animation:entree .3s both}
+#chat p{margin:0;padding:10px 14px;border-radius:16px;max-width:88%;white-space:pre-wrap}
+#chat .sasuke{align-self:flex-start;background:#0e1d33;border:1px solid #52d6ff2e}
+#chat .vous{align-self:flex-end;background:#1c456a}
+#chat .systeme{align-self:center;text-align:center;color:#9fb6d3;font-size:.85rem}
+.sources{align-self:flex-start;max-width:100%;font-size:.85rem;color:#9fb6d3;padding:0 14px}
+.sources a{display:block;margin-top:8px;color:#8fe4ff}
+.sources small{display:block;color:#7f9cc0}
+@keyframes entree{from{opacity:0;translate:0 10px}}
+input:not([type=checkbox]),button,#c-ouvrir{font:inherit;color:inherit;border:1px solid #2b4568;border-radius:12px;padding:12px;background:#07111f}
+button,#c-ouvrir{cursor:pointer;background:#16345a}
+.connexion{align-self:center}
+#form{display:flex;gap:10px;padding-top:8px}
+#saisie{flex:1;min-width:0;border-radius:99px!important;padding:14px 20px!important;background:#0e1d33!important}
+#saisie:focus{outline:none;border-color:#52d6ff}
+#action{width:56px;height:56px;flex:none;padding:0;border-radius:50%;display:grid;place-items:center;background:#52d6ff;border:0;box-shadow:0 0 22px #52d6ff66}
+#action svg{width:26px;height:26px;fill:none;stroke:#04111f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#action .i-envoi,#action.envoi .i-micro{display:none}
+#action.envoi .i-envoi{display:block}
+#action.actif:not(.envoi){background:#4ade80;animation:pouls 1.4s ease-in-out infinite}
+@keyframes pouls{50%{box-shadow:0 0 0 10px #4ade8033}}
+#confirmation{border:2px solid #e8b34a;border-radius:16px;padding:14px;background:#0e1d33;overflow-wrap:anywhere;animation:entree .3s both}
+#confirmation h2{margin:0 0 6px;font-size:.95rem;color:#e8b34a}
+#confirmation .detail{max-height:34dvh;overflow:auto}
+#confirmation p{margin:4px 0}
+#confirmation p:empty{display:none}
+#c-message{white-space:pre-wrap}
+#c-alerte{color:#ffb4a2;font-size:.9rem}
+.boutons{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+#c-valider,#c-ouvrir{background:#4ade80;color:#04210f;font-weight:700;text-decoration:none}
+#confirmation [aria-disabled=true]{opacity:.35;cursor:default}
+#c-adresse{font-weight:700;unicode-bidi:isolate;text-align:left}
+#c-nom,#c-objet,#c-message{unicode-bidi:isolate}
+#c-nom{color:#9fb6d3;font-size:.9rem}
+#c-suite{color:#e8b34a;font-size:.85rem}
+dialog{width:min(440px,calc(100% - 32px));max-height:90dvh;border:1px solid #52d6ff55;border-radius:18px;background:#0e1d33;color:inherit;padding:20px}
+dialog::backdrop{background:#02070fcc}
+#r-form{display:flex;flex-direction:column;gap:12px}
+#r-form h2{margin:0;font-size:1.05rem;font-weight:500;color:#8fe4ff}
+#r-form label{display:flex;gap:10px;align-items:flex-start;font-size:.88rem}
+#r-message{margin:0;color:#ffb4a2;font-size:.9rem}
+#r-message:empty{display:none}
+#r-form .principal{background:#52d6ff;color:#04111f;font-weight:700}
+#r-form details{font-size:.85rem;color:#9fb6d3;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Pendant une confirmation, le noyau laisse toute la place à ce qu'il faut vérifier. */
+body:has(#confirmation:not([hidden])) .heros{display:none}
+body:has(#confirmation:not([hidden])) #chat{flex:1 1 0}
+header,footer{flex:none}
