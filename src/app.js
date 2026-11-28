@@ -315,6 +315,19 @@ document.addEventListener('visibilitychange', () => {
 });
 setInterval(nettoyerEcran, 60000);
 
+// Sur iPhone, le clavier recouvre la page : on suit la hauteur réellement visible.
+const vue = window.visualViewport;
+if (vue) {
+  const ajuster = () => {
+    if (Math.abs(vue.scale - 1) > 0.01) return; // ne pas réagir au zoom
+    document.documentElement.style.setProperty('--hauteur', `${Math.round(vue.height)}px`);
+    window.scrollTo(0, 0);
+    $('chat').scrollTop = $('chat').scrollHeight;
+  };
+  vue.addEventListener('resize', ajuster);
+  ajuster();
+}
+
 // ───── Réglages (première ouverture, puis par la roue) ─────
 function afficherReglages() {
   const reel = Boolean(reglages?.reel);
