@@ -2,6 +2,7 @@ import { annuaireDemo, assainir, creerOutils, EXPIRATION_MS } from './core.js';
 import { creerSession } from './session.js';
 import { chargerConnexion, creerConnexion } from './google.js';
 import { creerNoyau } from './noyau.js';
+import { creerMemoire, ECRAN_MS } from './memoire.js';
 
 const $ = (id) => document.getElementById(id);
 const lire = (cle) => { try { return localStorage.getItem(cle); } catch { return null; } };
@@ -10,6 +11,7 @@ const liste = (cle) => { try { const v = JSON.parse(lire(cle)); return Array.isA
 
 const taches = liste('taches');
 const journal = liste('journal');
+const memoire = creerMemoire({ initial: liste('memoire'), enregistrer: (e) => garder('memoire', JSON.stringify(e)) });
 let code = lire('code') ?? '';
 let accord = lire('accord'); // « demo » ou « reel » : à redonner si le mode change
 let reglages = null; // réponse du serveur : { reel, google }
@@ -18,19 +20,36 @@ let session = null, micro = false, reflexion = false, recherches = 0;
 let attente = null, minuterie, derniere = null;
 
 // ───── Conversation ─────
-function ajouter(element) {
+function ajouter(element, quand = Date.now()) {
+  element.dataset.t = quand;
   $('chat').append(element);
   document.body.classList.add('en-conversation');
   $('chat').scrollTop = $('chat').scrollHeight;
   return element;
 }
+const bulle = (qui, texte, quand) =>
+  ajouter(Object.assign(document.createElement('p'), { className: qui, textContent: texte }), quand);
 function ecrire(qui, texte, suite = false) {
   if (!texte) return;
   // Évite d'afficher deux fois de suite la même erreur.
   if (qui === 'systeme' && $('chat').lastElementChild?.textContent === texte) return;
-  if (suite && derniere?.qui === qui) derniere.el.textContent += texte;
-  else derniere = { qui, el: ajouter(Object.assign(document.createElement('p'), { className: qui, textContent: texte })) };
+  if (suite && derniere?.qui === qui) {
+    derniere.el.textContent += texte;
+    if (derniere.entree) memoire.completer(derniere.entree, texte, outils.estSensible());
+  } else {
+    derniere = { qui, el: bulle(qui, texte),
+      entree: qui === 'systeme' ? null : memoire.ajouter(qui, texte, outils.estSensible()) };
+  }
   $('chat').scrollTop = $('chat').scrollHeight;
+}
+// Retire de l'écran tout ce qui a plus de 24 heures ; l'archive, elle, reste consultable.
+function nettoyerEcran() {
+  for (const el of [...$('chat').children]) {
+    if (Date.now() - Number(el.dataset.t) < ECRAN_MS) continue;
+    if (derniere?.el === el) derniere = null;
+    el.remove();
+  }
+  if (!$('chat').children.length) document.body.classList.remove('en-conversation');
 }
 function noter(texte) {
   journal.unshift(`${new Date().toLocaleString('fr-FR')} — ${texte}`);
@@ -132,6 +151,7 @@ async function confirmer(e) {
   try {
     await connexion.client.envoyer(a);
     noter(`E-mail à ${a.destination} : envoyé`);
+    memoire.ajouter('action', `E-mail envoyé à ${a.destination}, objet « ${a.objet} ».`, true);
     ecrire('systeme', `E-mail envoyé à ${a.destination}.`);
   } catch (err) {
     ecrire('systeme', `Envoi non confirmé : ${err.message} Vérifiez le dossier « Messages envoyés » avant de réessayer.`);
@@ -202,7 +222,7 @@ function etatGoogle(actif) {
 }
 
 const outils = creerOutils({
-  proposer, taches, rechercher, demanderRecherche, demanderRetrait,
+  proposer, taches, rechercher, demanderRecherche, demanderRetrait, memoire,
   donneesReelles: () => Boolean(reglages?.reel),
   changer: () => garder('taches', JSON.stringify(taches)),
   annuaire: () => {
@@ -289,7 +309,11 @@ $('action').addEventListener('click', () => {
   if (!pretAUtiliser()) return;
   ouvrirSession().activerMicro();
 });
-document.addEventListener('visibilitychange', () => { if (document.hidden && micro) session?.couperMicro(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && micro) session?.couperMicro();
+  if (!document.hidden) nettoyerEcran();
+});
+setInterval(nettoyerEcran, 60000);
 
 // ───── Réglages (première ouverture, puis par la roue) ─────
 function afficherReglages() {
@@ -351,7 +375,8 @@ $('r-oublier').addEventListener('click', () => {
   session?.fermer();
   connexion?.deconnecter();
   code = ''; accord = null; reglages = null;
-  for (const cle of ['code', 'accord', 'taches', 'journal']) garder(cle, null);
+  memoire.effacer();
+  for (const cle of ['code', 'accord', 'taches', 'journal', 'memoire']) garder(cle, null);
   taches.length = 0; journal.length = 0;
   $('chat').replaceChildren();
   document.body.classList.remove('en-conversation');
@@ -362,6 +387,7 @@ $('r-oublier').addEventListener('click', () => {
 const noyau = creerNoyau($('noyau'), () => (recherches || reflexion ? 'recherche' : attente ? 'confirmation' : null));
 noyau.brancher(() => session?.niveau() ?? null);
 
+if (code) for (const e of memoire.visibles()) if (e.q !== 'action') bulle(e.q, e.x, e.t);
 if (code) chargerReglages().catch((e) => { ouvrirReglages(); $('r-message').textContent = e.message; });
 else ouvrirReglages();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');

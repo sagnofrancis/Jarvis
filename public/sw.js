@@ -1,6 +1,6 @@
 // Réseau d'abord ; la copie en cache ne sert que hors connexion. Les fonctions ne sont jamais mises en cache.
-const CACHE = 'sasuke-v2';
-const FICHIERS = ['/', '/app.js', '/style.css', '/mic-worklet.js', '/manifest.webmanifest'];
+const CACHE = 'sasuke-v3';
+const FICHIERS = ['/', '/app.js', '/style.css', '/mic-worklet.js', '/manifest.webmanifest', '/logo.svg'];
 self.addEventListener('install', (e) => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FICHIERS)));

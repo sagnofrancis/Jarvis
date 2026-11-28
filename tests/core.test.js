@@ -57,7 +57,7 @@ test('préparer reste en attente ; aucun outil ne confirme ni n’envoie', async
   assert.equal(t.propositions[0].direct, false);
   for (const nom of ['confirmer_action', 'envoyer', 'executer', 'toString']) assert.ok((await t.executer(nom)).erreur);
   assert.deepEqual(liveConfig(true).tools[0].functionDeclarations.map((f) => f.name),
-    ['chercher_contact', 'preparer_action', 'lire_emails', 'lire_email', 'recherche_web', 'ajouter_tache', 'lister_taches', 'terminer_tache']);
+    ['chercher_contact', 'preparer_action', 'lire_emails', 'lire_email', 'retrouver_conversation', 'recherche_web', 'ajouter_tache', 'lister_taches', 'terminer_tache']);
 });
 test('demande annulée : aucune carte', async () => {
   const t = monter();

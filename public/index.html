@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>SASUKE</title>
-<meta name="theme-color" content="#07111f">
+<meta name="theme-color" content="#140c2b">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <div class="fond" aria-hidden="true"></div>
 <header>
-  <h1>SASUKE</h1>
+  <h1><img src="/logo.svg" alt="" width="40" height="40">SASUKE</h1>
   <button id="roue" type="button" aria-label="Réglages">⚙</button>
 </header>
 <p id="banniere" hidden>Démonstration : données fictives uniquement.</p>
@@ -48,6 +49,7 @@
     <p id="r-message" role="alert"></p>
     <button class="principal">Continuer</button>
     <button type="button" id="r-google" hidden>Connecter Google</button>
+    <p class="note">L'écran s'efface après 24 heures. SASUKE garde une archive sur cet appareil pendant 90 jours au maximum pour pouvoir vous la rappeler. « Tout effacer » la supprime.</p>
     <details><summary>Dernières actions</summary><ul id="r-journal"></ul></details>
     <div class="boutons">
       <button type="button" id="r-fermer">Fermer</button>

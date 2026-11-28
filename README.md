@@ -19,6 +19,9 @@ Les conditions de Google interdisent d'envoyer des informations sensibles, confi
 
 Il ne programme pas de rappels. Les appels, SMS et WhatsApp s'ouvrent dans l'application du téléphone, où vous lancez vous-même l'appel ou l'envoi. Les e-mails partent par Gmail après votre confirmation. Les tâches restent sur l'appareil.
 
+## Mémoire
+L'écran ne garde que les dernières 24 heures. Pour répondre à « rappelle-moi… », une archive reste **sur l'appareil** (non chiffrée) pendant 90 jours au maximum, dans la limite d'environ 400 000 caractères : les plus anciens messages sont retirés en premier. Elle n'est pas synchronisée entre vos appareils. Les passages rappelés sont envoyés à Gemini pour formuler la réponse. « Tout effacer de cet appareil » (roue ⚙) la supprime, avec le code, les tâches et le journal. Le journal « Dernières actions » (destinataires et résultats) n'est pas soumis au délai de 24 heures.
+
 ## Règles de sécurité appliquées par le code
 - Aucun envoi, appel ni ouverture sans toucher le bouton à l'écran (2 minutes maximum). Un « oui » vocal ne suffit pas.
 - Une confirmation affichée n'est jamais remplacée ; le bouton ne s'active qu'après un court délai, et après lecture complète d'un long texte.

@@ -1,48 +1,47 @@
 :root{color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{background:#07111f;height:100%}
+html{background:#140c2b;height:100%}
 body{margin:0 auto;max-width:760px;height:100dvh;display:flex;flex-direction:column;
  padding:max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom));
- background:radial-gradient(circle at 50% 22%,#10305a 0,#07111f 55%) fixed #07111f;color:#e6f1ff;font:16px/1.5 system-ui,sans-serif}
-.fond{position:fixed;inset:-60px;z-index:-1;pointer-events:none;opacity:.1;
- background-image:linear-gradient(#52d6ff 1px,transparent 1px),linear-gradient(90deg,#52d6ff 1px,transparent 1px);
- background-size:48px 48px;animation:grille 9s linear infinite}
-@keyframes grille{to{transform:translate(48px,48px)}}
+ background:radial-gradient(circle at 50% 22%,#4d3b8f 0,#140c2b 55%) fixed #140c2b;color:#efecf8;font:16px/1.5 system-ui,sans-serif}
+.fond{position:fixed;inset:-80px;z-index:-1;pointer-events:none;opacity:.07;
+ background-image:repeating-linear-gradient(115deg,transparent 0 22px,#cdbdff 22px 23px);animation:souffle 14s ease-in-out infinite alternate}
+@keyframes souffle{to{transform:translate(40px,-24px);opacity:.12}}
 header{display:flex;justify-content:space-between;align-items:center}
-h1{margin:0;color:#8fe4ff;letter-spacing:.38em;font-weight:300;font-size:1.35rem;text-shadow:0 0 18px #52d6ff99}
-#roue{background:none;border:0;color:#7f9cc0;font-size:1.3rem;padding:6px 8px;cursor:pointer}
+h1{margin:0;color:#cdbdff;letter-spacing:.38em;font-weight:300;font-size:1.35rem;text-shadow:0 0 18px #a98cff99}
+#roue{background:none;border:0;color:#a79cc9;font-size:1.3rem;padding:6px 8px;cursor:pointer}
 #banniere{margin:6px 0 0;text-align:center;color:#e8b34a;font-size:.78rem}
 /* Le noyau occupe l'écran au repos, puis laisse la place à la conversation. */
 .heros{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;min-height:0;text-align:center}
 #noyau{display:block;width:100%;height:min(46dvh,400px)}
-#legende{margin:0;letter-spacing:.25em;text-transform:uppercase;font-size:.72rem;color:#8fe4ff}
+#legende{margin:0;letter-spacing:.25em;text-transform:uppercase;font-size:.72rem;color:#cdbdff}
 #chat{flex:0 1 auto;min-height:0;overflow-y:auto;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:8px}
 .en-conversation .heros{flex:0 0 auto}
 .en-conversation #noyau{height:clamp(110px,22dvh,200px)}
 .en-conversation #chat{flex:1 1 0;padding:10px 0}
 #chat>*{flex:none;animation:entree .3s both}
 #chat p{margin:0;padding:10px 14px;border-radius:16px;max-width:88%;white-space:pre-wrap}
-#chat .sasuke{align-self:flex-start;background:#0e1d33;border:1px solid #52d6ff2e}
-#chat .vous{align-self:flex-end;background:#1c456a}
-#chat .systeme{align-self:center;text-align:center;color:#9fb6d3;font-size:.85rem}
-.sources{align-self:flex-start;max-width:100%;font-size:.85rem;color:#9fb6d3;padding:0 14px}
-.sources a{display:block;margin-top:8px;color:#8fe4ff}
-.sources small{display:block;color:#7f9cc0}
+#chat .sasuke{align-self:flex-start;background:#1f1642;border:1px solid #a98cff2e}
+#chat .vous{align-self:flex-end;background:#4b3790}
+#chat .systeme{align-self:center;text-align:center;color:#bcb2da;font-size:.85rem}
+.sources{align-self:flex-start;max-width:100%;font-size:.85rem;color:#bcb2da;padding:0 14px}
+.sources a{display:block;margin-top:8px;color:#cdbdff}
+.sources small{display:block;color:#a79cc9}
 @keyframes entree{from{opacity:0;translate:0 10px}}
-input:not([type=checkbox]),button,#c-ouvrir{font:inherit;color:inherit;border:1px solid #2b4568;border-radius:12px;padding:12px;background:#07111f}
-button,#c-ouvrir{cursor:pointer;background:#16345a}
+input:not([type=checkbox]),button,#c-ouvrir{font:inherit;color:inherit;border:1px solid #43347a;border-radius:12px;padding:12px;background:#140c2b}
+button,#c-ouvrir{cursor:pointer;background:#322468}
 .connexion{align-self:center}
 #form{display:flex;gap:10px;padding-top:8px}
-#saisie{flex:1;min-width:0;border-radius:99px!important;padding:14px 20px!important;background:#0e1d33!important}
-#saisie:focus{outline:none;border-color:#52d6ff}
-#action{width:56px;height:56px;flex:none;padding:0;border-radius:50%;display:grid;place-items:center;background:#52d6ff;border:0;box-shadow:0 0 22px #52d6ff66}
-#action svg{width:26px;height:26px;fill:none;stroke:#04111f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#saisie{flex:1;min-width:0;border-radius:99px!important;padding:14px 20px!important;background:#1f1642!important}
+#saisie:focus{outline:none;border-color:#a98cff}
+#action{width:56px;height:56px;flex:none;padding:0;border-radius:50%;display:grid;place-items:center;background:#a98cff;border:0;box-shadow:0 0 22px #a98cff66}
+#action svg{width:26px;height:26px;fill:none;stroke:#150b33;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #action .i-envoi,#action.envoi .i-micro{display:none}
 #action.envoi .i-envoi{display:block}
 #action.actif:not(.envoi){background:#4ade80;animation:pouls 1.4s ease-in-out infinite}
 @keyframes pouls{50%{box-shadow:0 0 0 10px #4ade8033}}
-#confirmation{border:2px solid #e8b34a;border-radius:16px;padding:14px;background:#0e1d33;overflow-wrap:anywhere;animation:entree .3s both}
+#confirmation{border:2px solid #e8b34a;border-radius:16px;padding:14px;background:#1f1642;overflow-wrap:anywhere;animation:entree .3s both}
 #confirmation h2{margin:0 0 6px;font-size:.95rem;color:#e8b34a}
 #confirmation .detail{max-height:34dvh;overflow:auto}
 #confirmation p{margin:4px 0}
@@ -54,19 +53,22 @@ button,#c-ouvrir{cursor:pointer;background:#16345a}
 #confirmation [aria-disabled=true]{opacity:.35;cursor:default}
 #c-adresse{font-weight:700;unicode-bidi:isolate;text-align:left}
 #c-nom,#c-objet,#c-message{unicode-bidi:isolate}
-#c-nom{color:#9fb6d3;font-size:.9rem}
+#c-nom{color:#bcb2da;font-size:.9rem}
 #c-suite{color:#e8b34a;font-size:.85rem}
-dialog{width:min(440px,calc(100% - 32px));max-height:90dvh;border:1px solid #52d6ff55;border-radius:18px;background:#0e1d33;color:inherit;padding:20px}
-dialog::backdrop{background:#02070fcc}
+dialog{width:min(440px,calc(100% - 32px));max-height:90dvh;border:1px solid #a98cff55;border-radius:18px;background:#1f1642;color:inherit;padding:20px}
+dialog::backdrop{background:#0a0518cc}
 #r-form{display:flex;flex-direction:column;gap:12px}
-#r-form h2{margin:0;font-size:1.05rem;font-weight:500;color:#8fe4ff}
+#r-form h2{margin:0;font-size:1.05rem;font-weight:500;color:#cdbdff}
 #r-form label{display:flex;gap:10px;align-items:flex-start;font-size:.88rem}
 #r-message{margin:0;color:#ffb4a2;font-size:.9rem}
 #r-message:empty{display:none}
-#r-form .principal{background:#52d6ff;color:#04111f;font-weight:700}
-#r-form details{font-size:.85rem;color:#9fb6d3;overflow-wrap:anywhere}
+#r-form .principal{background:#a98cff;color:#150b33;font-weight:700}
+#r-form details{font-size:.85rem;color:#bcb2da;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* Pendant une confirmation, le noyau laisse toute la place à ce qu'il faut vérifier. */
 body:has(#confirmation:not([hidden])) .heros{display:none}
 body:has(#confirmation:not([hidden])) #chat{flex:1 1 0}
 header,footer{flex:none}
+h1{display:flex;align-items:center;gap:12px}
+h1 img{border-radius:10px;box-shadow:0 0 16px #a98cff66}
+.note{margin:0;font-size:.8rem;color:#bcb2da}

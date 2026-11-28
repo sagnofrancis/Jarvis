@@ -100,7 +100,7 @@ export function preparerAction(args, { contact, reponse, envoiDirect = false }, 
 }
 
 // Aucun outil ne confirme ni n'envoie : seule la personne peut toucher le bouton.
-export function creerOutils({ proposer, taches, changer, rechercher, demanderRecherche, demanderRetrait, annuaire, messagerie, donneesReelles = () => false }) {
+export function creerOutils({ proposer, taches, changer, rechercher, demanderRecherche, demanderRetrait, annuaire, messagerie, memoire, donneesReelles = () => false }) {
   // Après la lecture de données privées (e-mails, vrais contacts), un texte piégé pourrait pousser l'IA
   // à les faire fuiter dans une recherche : recherches et retraits de tâches doivent être approuvés.
   // Une tâche notée à ce moment-là reste marquée « sensible », même dans les sessions suivantes.
@@ -155,6 +155,11 @@ export function creerOutils({ proposer, taches, changer, rechercher, demanderRec
       changer();
       return { statut: 'ajoutee' };
     },
+    async retrouver_conversation(args) {
+      const { sensible: marque, ...trouve } = memoire.chercher(args);
+      if (trouve.messages.length && (marque || donneesReelles())) sensible = true;
+      return trouve;
+    },
     async lister_taches() {
       if (taches.some((t) => typeof t !== 'string' && t.sensible)) sensible = true;
       return { taches: taches.map((t, i) => ({ numero: i + 1, titre: titreDe(t) })) };
@@ -181,5 +186,6 @@ export function creerOutils({ proposer, taches, changer, rechercher, demanderRec
       }
     },
     nouvelleSession() { sensible = false; },
+    estSensible: () => sensible,
   };
 }

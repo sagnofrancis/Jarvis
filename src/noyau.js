@@ -1,5 +1,5 @@
 // Noyau animé : sphère de points et anneaux. Dessin original.
-const TEINTES = { veille: 195, ecoute: 160, parle: 265, recherche: 45, confirmation: 25 };
+const TEINTES = { veille: 255, ecoute: 160, parle: 285, recherche: 45, confirmation: 25 };
 const LEGENDES = { veille: 'En veille', ecoute: "À l'écoute", parle: 'Réponse en cours',
   recherche: 'Recherche en cours', confirmation: 'Confirmation requise' };
 
